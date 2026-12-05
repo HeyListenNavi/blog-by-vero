@@ -25,31 +25,35 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Vite::macro('image', function (string $asset) {
+        Vite::macro('image', function (string $asset): string {
             return Vite::asset("resources/images/{$asset}");
         });
 
-        Vite::macro('blinkie', function (string $asset) {
+        Vite::macro('media', function (string $asset): string {
+            return Vite::asset("resources/media/{$asset}");
+        });
+
+        Vite::macro('blinkie', function (string $asset): string {
             return Vite::asset("resources/images/blinkies/{$asset}");
         });
 
-        Vite::macro('button', function (string $asset) {
+        Vite::macro('button', function (string $asset): string {
             return Vite::asset("resources/images/buttons/{$asset}");
         });
 
-        Vite::macro('music', function (string $asset) {
+        Vite::macro('music', function (string $asset): string {
             return Vite::asset("resources/images/music/{$asset}");
         });
 
-        Vite::macro('photo', function (string $asset) {
+        Vite::macro('photo', function (string $asset): string {
             return Vite::asset("resources/images/photography/{$asset}");
         });
 
-        Vite::macro('poster', function (string $asset) {
+        Vite::macro('poster', function (string $asset): string {
             return Vite::asset("resources/images/posters/{$asset}");
         });
 
-        Vite::macro('stamp', function (string $asset) {
+        Vite::macro('stamp', function (string $asset): string {
             return Vite::asset("resources/images/stamps/{$asset}");
         });
 
