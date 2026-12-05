@@ -15,11 +15,17 @@
         };
     </script>
     <!-- Styles / Scripts -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.min.js"
+            }
+        }
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <script
-        type="module"
-        src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"
-    ></script>
+    <script async src="https://ga.jspm.io/npm:es-module-shims@1.7.1/dist/es-module-shims.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer-module.min.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer-effects@1.3.0/dist/model-viewer-effects.min.js"></script>
     @stack('scripts')
 </head>
 
