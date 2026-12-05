@@ -66,4 +66,9 @@ class PagesController extends Controller
             'pages' => $pages,
         ]);
     }
+
+    public function desk(): View
+    {
+        return view('desk');
+    }
 }

@@ -114,6 +114,14 @@
     />
 
     <x-desktop-icon
+        name="Desk"
+        description="home of all my projects"
+        location="/home/naviheylisten/vero/desk"
+        icon="{{ Vite::image('icons/desk.png') }}"
+        link="{{ route('desk') }}"
+    />
+
+    <x-desktop-icon
         name="milanesa"
         icon="{{ Vite::image('icons/sticky-note-pin.png') }}"
         description="true representation of milanesa"

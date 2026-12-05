@@ -114,3 +114,6 @@ Route::get('/music', [MusicController::class, 'index'])
 
 Route::get('/notebook', [PagesController::class, 'notebook'])
     ->name('notebook');
+
+Route::get('/desk', [PagesController::class, 'desk'])
+    ->name('desk');
