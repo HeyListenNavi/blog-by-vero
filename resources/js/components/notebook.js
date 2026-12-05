@@ -18,7 +18,10 @@ export default (pages = []) => ({
                 width: 400,
                 height: 550,
                 size: "stretch",
+                minWidth: 150,
                 maxWidth: 600,
+                minHeight: 200,
+                maxHeight: 750,
                 maxShadowOpacity: 0.1,
                 mobileScrollSupport: false,
             });
