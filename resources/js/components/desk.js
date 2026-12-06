@@ -87,4 +87,28 @@ export default () => ({
     },
     activeObject: null,
     hoveredObject: null,
+    isFullscreen: false,
+    fullscreenSupported: typeof document !== 'undefined' && Boolean(document.fullscreenEnabled),
+
+    init() {
+        document.addEventListener('fullscreenchange', () => {
+            this.isFullscreen = Boolean(document.fullscreenElement);
+        });
+    },
+
+    async toggleFullscreen() {
+        if (!this.fullscreenSupported) {
+            return;
+        }
+
+        try {
+            if (document.fullscreenElement) {
+                await document.exitFullscreen();
+            } else {
+                await document.documentElement.requestFullscreen();
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    },
 });

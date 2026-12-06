@@ -155,6 +155,16 @@
                 </template>
             </div>
 
+            <button
+                class="bg-background-secondary text-foreground hover:text-highlight-secondary fixed bottom-4 left-4 z-50 cursor-pointer border border-black px-2.5 py-1.5 text-xs shadow-lg shadow-black focus:outline-none md:bottom-6 md:left-6"
+                type="button"
+                x-show="fullscreenSupported && activeObject === null"
+                x-cloak
+                x-on:click="toggleFullscreen()"
+                x-bind:aria-label="isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'"
+                x-text="isFullscreen ? '⛶ Salir' : '⛶ Pantalla completa'"
+            ></button>
+
             <div
                 class="bg-background-secondary text-foreground fixed top-6 left-4 z-50 hidden items-center gap-2 border border-black px-3 py-2 text-xs shadow-lg shadow-black portrait:flex lg:hidden!"
                 x-data="{ dismissed: false }"
