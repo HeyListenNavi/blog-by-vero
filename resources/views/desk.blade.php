@@ -327,21 +327,24 @@
                                     caption="{{ $card['caption'] }}"
                                 >
                                     <video
-                                        class="pixel-corners-big h-auto w-full"
+                                        class="pixel-corners-big aspect-[4/3] h-auto w-full bg-black"
                                         autoplay
+                                        preload="auto"
                                         disablepictureinpicture
                                         disableremoteplayback
                                         loop
                                         muted
                                         playsinline
+                                        webkit-playsinline
+                                        x-init="$el.muted = true; $el.play().catch(() => {})"
                                     >
-                                        <source
-                                            src="{{ Vite::media("{$card['video']}.webm") }}"
-                                            type="video/webm"
-                                        >
                                         <source
                                             src="{{ Vite::media("{$card['video']}.mp4") }}"
                                             type="video/mp4"
+                                        >
+                                        <source
+                                            src="{{ Vite::media("{$card['video']}.webm") }}"
+                                            type="video/webm"
                                         >
                                         Your browser does not support the video tag.
                                     </video>
