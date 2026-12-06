@@ -1,3 +1,5 @@
+import { Howl } from "howler";
+
 const SHIFT_KEYS = new Set([
     "ShiftLeft",
     "ShiftRight",
@@ -42,10 +44,8 @@ const KEY_LABELS = {
     ArrowRight: "→",
 };
 
-function preloadAudio(url) {
-    const audio = new Audio(url);
-    audio.preload = "auto";
-    return audio;
+function loadHowl(src) {
+    return new Howl({ src: [src], volume: 1.0, preload: true });
 }
 
 export default (soundUrls = {}) => ({
@@ -142,8 +142,8 @@ export default (soundUrls = {}) => ({
     init() {
         for (const [category, variations] of Object.entries(soundUrls)) {
             this.sounds[category] = variations.map(({ press, release }) => ({
-                press: preloadAudio(press),
-                release: preloadAudio(release),
+                press: loadHowl(press),
+                release: loadHowl(release),
             }));
         }
     },
@@ -155,13 +155,10 @@ export default (soundUrls = {}) => ({
         return "alpha";
     },
 
-    playSound(base) {
-        if (!base) return;
-        const audio = base.cloneNode();
-        audio.volume = 0.7;
-        audio.preservesPitch = false;
-        audio.playbackRate = 0.96 + Math.random() * 0.08;
-        audio.play().catch(() => {});
+    playSound(howl) {
+        if (!howl) return;
+        const id = howl.play();
+        howl.rate(0.96 + Math.random() * 0.08, id);
     },
 
     focusKeyboard() {
