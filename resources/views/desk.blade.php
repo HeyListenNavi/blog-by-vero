@@ -9,37 +9,37 @@
 
         $cards = [
             [
-                'video' => 'desk/mouse/3.webm',
+                'video' => 'desk/mouse/3',
                 'caption' => 'Hello friend',
                 'class' => 'col-span-full 3xl:absolute 3xl:top-[24%] 3xl:left-[34%] 3xl:-rotate-2 3xl:w-72 z-50',
             ],
             [
-                'video' => 'desk/mouse/2.webm',
+                'video' => 'desk/mouse/2',
                 'caption' => null,
                 'class' => '-rotate-3 z-10 3xl:absolute 3xl:top-[3%] 3xl:left-[4%] 3xl:-rotate-12 3xl:w-56',
             ],
             [
-                'video' => 'desk/mouse/6.webm',
+                'video' => 'desk/mouse/6',
                 'caption' => null,
                 'class' => 'rotate-2 z-10 3xl:absolute 3xl:top-[2%] 3xl:left-[46%] 3xl:rotate-6 3xl:w-44',
             ],
             [
-                'video' => 'desk/mouse/1.webm',
+                'video' => 'desk/mouse/1',
                 'caption' => null,
                 'class' => 'rotate-3 z-10 3xl:absolute 3xl:top-[12%] 3xl:right-[4%] 3xl:rotate-12 3xl:w-60',
             ],
             [
-                'video' => 'desk/mouse/4.webm',
+                'video' => 'desk/mouse/4',
                 'caption' => null,
                 'class' => '-rotate-2 z-10 3xl:absolute 3xl:bottom-[6%] 3xl:left-[12%] 3xl:rotate-6 3xl:w-52',
             ],
             [
-                'video' => 'desk/mouse/7.webm',
+                'video' => 'desk/mouse/7',
                 'caption' => null,
                 'class' => 'rotate-2 z-10 3xl:absolute 3xl:bottom-[3%] 3xl:right-[28%] 3xl:-rotate-6 3xl:w-48',
             ],
             [
-                'video' => 'desk/mouse/5.webm',
+                'video' => 'desk/mouse/5',
                 'caption' => null,
                 'class' => '-rotate-3 z-20 3xl:absolute 3xl:bottom-[10%] 3xl:right-[3%] 3xl:-rotate-3 3xl:w-56',
             ],
@@ -336,8 +336,12 @@
                                         playsinline
                                     >
                                         <source
-                                            src="{{ Vite::media($card['video']) }}"
+                                            src="{{ Vite::media("{$card['video']}.webm") }}"
                                             type="video/webm"
+                                        >
+                                        <source
+                                            src="{{ Vite::media("{$card['video']}.mp4") }}"
+                                            type="video/mp4"
                                         >
                                         Your browser does not support the video tag.
                                     </video>
