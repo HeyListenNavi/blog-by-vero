@@ -85,11 +85,11 @@
     @endphp
 
     <div
-        class="bg-background-primary grid h-svh select-none grid-rows-[1fr_auto] p-4"
+        class="bg-background-primary grid h-dvh w-full select-none grid-rows-[1fr_auto] overflow-hidden p-2 sm:p-4"
         x-data="desk()"
         x-on:keydown.escape.window="activeObject = null"
     >
-        <div class="relative">
+        <div class="relative min-h-0 overflow-hidden">
             <img
                 class="pointer-events-none h-full w-full object-contain"
                 src="{{ Vite::image('desk/desk-dark.webp') }}"
@@ -239,11 +239,11 @@
 
                 <template x-if="activeObject?.type === 'notebook'">
                     <main
-                        class="relative flex h-full w-full flex-col items-center justify-center gap-3 overflow-hidden p-2"
+                        class="relative flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden p-2"
                         x-data="notebook(@js($notebookPages))"
                     >
-                        <div class="flex min-h-0 w-full flex-1 items-center justify-center">
-                            <div class="w-full max-w-[min(100%,calc((100svh-8rem)*800/550))] portrait:max-w-[min(100%,calc((100svh-8rem)*400/550))]">
+                        <div class="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden">
+                            <div class="flex h-full w-full max-w-[min(100%,calc((100dvh-7.5rem)*800/550))] items-center justify-center portrait:max-w-[min(100%,calc((100dvh-7.5rem)*400/550))]">
                                 <div
                                     id="notebook-flipbook"
                                     x-cloak
@@ -254,10 +254,10 @@
                                     @foreach ($notebookPages as $page)
                                         <div class="page">
                                             <img
-                                                class="object-fit h-full w-full"
+                                                class="h-full w-full object-fit"
                                                 src="{{ $page }}"
                                                 alt="Notebook page {{ $loop->iteration }}"
-                                                loading="lazy"
+                                                decoding="async"
                                             >
                                         </div>
                                     @endforeach
@@ -266,7 +266,7 @@
                             </div>
                         </div>
 
-                        <div class="flex shrink-0 flex-col items-center gap-2">
+                        <div class="relative z-10 flex shrink-0 flex-col items-center gap-1.5">
                             <x-button
                                 type="button"
                                 x-on:click="show = true"
@@ -348,9 +348,9 @@
                 </template>
 
                 <template x-if="activeObject?.type === 'keyboard'">
-                    <div class="flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden">
+                    <div class="flex h-full w-full flex-col items-center justify-center gap-1 overflow-hidden">
                         <div
-                            class="relative mx-auto aspect-[3456/2304] w-full max-w-[min(64rem,100%,calc((100svh-4rem)*3456/2304))] select-none overflow-visible"
+                            class="relative mx-auto aspect-[3456/2304] w-full max-w-[min(72rem,100%,calc((100dvh-2.5rem)*3456/2304))] select-none overflow-visible"
                             x-data="keyboard(@js($keyboardSounds))"
                             x-on:blur.window="clearAll()"
                         >
@@ -477,35 +477,70 @@
 
                 <template x-if="activeObject?.type === 'object'">
                     <div
-                        class="flex w-full flex-col items-center justify-center gap-4"
+                        class="flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden"
                         x-data="{
                             index: 0,
+                            loadedCount: 0,
                             turntables: @js($turntables),
                             arrows: @js($arrows),
                             get rotatingObject() { return this.turntables[activeObject?.folder] ?? []; },
+                            get isReady() { return this.rotatingObject.length > 0 && this.loadedCount >= this.rotatingObject.length; },
                             get progress() { return this.rotatingObject.length > 1 ? this.index / (this.rotatingObject.length - 1) : 0; },
+                            preloadFrames() {
+                                const frames = this.rotatingObject;
+                                this.loadedCount = 0;
+                                frames.forEach((src) => {
+                                    const img = new Image();
+                                    img.onload = () => { this.loadedCount++; };
+                                    img.onerror = () => { this.loadedCount++; };
+                                    img.src = src;
+                                });
+                            },
                         }"
-                        x-effect="activeObject; index = 0"
+                        x-effect="activeObject; index = 0; preloadFrames()"
                     >
+                        <div
+                            class="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2"
+                            x-show="!isReady"
+                            x-cloak
+                        >
+                            <p class="text-highlight animate-pulse text-sm">
+                                Cargando objeto... (<span x-text="loadedCount"></span>/<span x-text="rotatingObject.length"></span>)
+                            </p>
+                        </div>
+
                         <img
-                            class="disable-blur pointer-events-none fixed right-4 top-16 size-16"
+                            class="disable-blur pointer-events-none fixed right-4 top-16 size-12 md:size-16"
+                            x-show="isReady"
+                            x-cloak
                             x-bind:src="arrows[index]"
                             draggable="false"
                         />
 
-                        <img
-                            class="pointer-events-none w-8/12 object-contain"
-                            x-bind:src="rotatingObject[index]"
-                            draggable="false"
-                        />
+                        <div
+                            class="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden"
+                            x-show="isReady"
+                            x-cloak
+                        >
+                            <img
+                                class="pointer-events-none max-h-full max-w-full object-contain"
+                                x-bind:src="rotatingObject[index]"
+                                draggable="false"
+                            />
+                        </div>
 
-                        <div class="relative flex w-full items-center justify-center">
+                        <div
+                            class="relative flex w-full shrink-0 items-center justify-center"
+                            x-show="isReady"
+                            x-cloak
+                        >
                             <input
-                                class="absolute z-50 w-1/2 cursor-pointer opacity-0"
+                                class="absolute z-50 w-1/2 cursor-pointer opacity-0 disabled:cursor-not-allowed"
                                 type="range"
                                 value="0"
                                 min="0"
                                 step="1"
+                                x-bind:disabled="!isReady"
                                 x-bind:max="rotatingObject.length - 1"
                                 x-model.number="index"
                             />
@@ -535,6 +570,7 @@
                         class="flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden"
                         x-data="{
                             pixelated: false,
+                            loading: true,
                             index: 0,
                             slideClass: 'translate-x-0 opacity-100 transition-all duration-300 ease-out',
                             isSliding: false,
@@ -552,6 +588,7 @@
                                 this.slideClass = `${outClass} transition-all duration-200 ease-in`;
 
                                 setTimeout(() => {
+                                    this.loading = true;
                                     this.index = (this.index + step + this.currentModels.length) % this.currentModels.length;
                                     this.slideClass = `${inStartClass} transition-none`;
 
@@ -564,17 +601,28 @@
                                 }, 200);
                             },
                         }"
-                        x-effect="activeObject; index = 0; slideClass = 'translate-x-0 opacity-100 transition-all duration-300 ease-out'"
+                        x-effect="activeObject; index = 0; loading = true; slideClass = 'translate-x-0 opacity-100 transition-all duration-300 ease-out'"
                         x-bind:class="{ 'is-on': pixelated }"
                     >
                         <div class="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2 md:flex-row md:gap-4">
                             <div class="relative flex h-full min-h-0 w-full flex-1 items-center justify-center overflow-hidden md:order-2">
+                                <div
+                                    class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+                                    x-show="loading"
+                                    x-cloak
+                                >
+                                    <p class="text-highlight animate-pulse text-sm">
+                                        Cargando modelo 3D...
+                                    </p>
+                                </div>
                                 <div
                                     class="flex h-full w-full items-center justify-center"
                                     x-bind:class="slideClass"
                                 >
                                     <model-viewer
                                         x-bind:src="currentModels[index]"
+                                        x-on:load="loading = false"
+                                        x-on:error="loading = false"
                                         style="width: 100%; height: 100%;"
                                         camera-controls
                                         touch-action="pan-y"
@@ -618,7 +666,7 @@
                         </div>
 
                         <button
-                            class="switch shrink-0 focus:outline-none"
+                            class="switch fixed bottom-4 right-4 z-50 origin-bottom-right scale-75 focus:outline-none md:bottom-6 md:right-6 md:scale-100"
                             type="button"
                             aria-label="Toggle Power"
                             x-on:click="pixelated = !pixelated"

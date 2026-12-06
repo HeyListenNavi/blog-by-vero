@@ -6,6 +6,7 @@ export default (pages = []) => ({
     totalPages: 2,
     show: false,
     pages,
+    resizeObserver: null,
 
     init() {
         const bookElement = this.$refs.book;
@@ -14,25 +15,39 @@ export default (pages = []) => ({
         }
 
         Alpine.nextTick(() => {
-            this.pageFlip = new PageFlip(bookElement, {
-                width: 400,
-                height: 550,
-                size: "stretch",
-                minWidth: 150,
-                maxWidth: 600,
-                minHeight: 200,
-                maxHeight: 750,
-                maxShadowOpacity: 0.1,
-                mobileScrollSupport: false,
-            });
+            requestAnimationFrame(() => {
+                this.pageFlip = new PageFlip(bookElement, {
+                    width: 400,
+                    height: 550,
+                    size: "stretch",
+                    minWidth: 100,
+                    maxWidth: 600,
+                    minHeight: 130,
+                    maxHeight: 750,
+                    maxShadowOpacity: 0.1,
+                    mobileScrollSupport: false,
+                });
 
-            const pages = bookElement.querySelectorAll(".page");
-            this.pageFlip.loadFromHTML(pages);
-            this.totalPages = this.pageFlip.getPageCount();
+                const pageElements = bookElement.querySelectorAll(".page");
+                this.pageFlip.loadFromHTML(pageElements);
+                this.totalPages = this.pageFlip.getPageCount();
 
-            this.pageFlip.on("flip", (e) => {
-                this.currentPage = e.data;
+                this.pageFlip.on("flip", (e) => {
+                    this.currentPage = e.data;
+                });
+
+                if (bookElement.parentElement) {
+                    this.resizeObserver = new ResizeObserver(() => {
+                        this.pageFlip?.update();
+                    });
+                    this.resizeObserver.observe(bookElement.parentElement);
+                }
             });
-        })
+        });
+    },
+
+    destroy() {
+        this.resizeObserver?.disconnect();
+        this.pageFlip?.destroy();
     },
 });
